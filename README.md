@@ -723,3 +723,20 @@ GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs typ
 This repository is not open source. No one may use, copy, modify, distribute, host or sell any part of it without prior written permission. See [LICENSE](LICENSE) for the full terms.
 
 <p align="center"><sub>Built for agencies that want social media to run itself, without making things up.</sub></p>
+
+---
+
+<div align="center">
+
+### Author
+
+**Md Mostafijur Rahman (Mostafij Emon)**<br>
+Lead Website Designer &amp; full-stack developer · Dhaka, Bangladesh
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-mostafijemon.com-0D152C?style=flat-square)](https://mostafijemon.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Mostafijemon24-181717?style=flat-square&logo=github)](https://github.com/Mostafijemon24)
+[![Email](https://img.shields.io/badge/Email-hello%40mostafijemon.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hello@mostafijemon.com)
+
+If this project is useful to you, please give it a ⭐. It helps other people find it.
+
+</div>
