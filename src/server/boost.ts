@@ -71,8 +71,8 @@ async function plannedThisMonth(clientId: string, since: string): Promise<number
   return Number((await q.get(`SELECT SUM(budget_cents) AS s FROM boosts WHERE client_id = ? AND status != 'failed' AND created_at >= ?`, clientId, since))?.s ?? 0);
 }
 
-async function refreshStats(clientId: string, tz: string) {
-  const since = monthStart(new Date(), tz);
+async function refreshStats(clientId: string, tz: string, now = new Date()) {
+  const since = monthStart(now, tz);
   const n = await q.count(`SELECT COUNT(*) AS n FROM boosts WHERE client_id = ? AND status != 'failed' AND created_at >= ?`, clientId, since);
   const cents = await plannedThisMonth(clientId, since);
   await q.run(`UPDATE automations SET stat1 = ?, stat2 = ? WHERE client_id = ? AND kind = 'auto_boost'`, String(n), `$${(cents / 100).toFixed(0)}`, clientId);
@@ -163,11 +163,11 @@ export async function boostJob(jobId: string, by: SessionUser | null, now = new 
     }
     await q.run(`UPDATE boosts SET status = 'failed', error = ?, campaign_id = ?, adset_id = ?, ad_id = ? WHERE id = ?`, msg, ids.campaign ?? null, ids.adset ?? null, ids.ad ?? null, id);
     void log('ERROR', `boost.failed client=${clientId} job=${jobId} reason=${msg.slice(0, 160)}`);
-    await refreshStats(clientId, tz);
+    await refreshStats(clientId, tz, now);
     if (e instanceof ApiError) throw e;
     throw new ApiError(502, `Meta: ${msg}`);
   }
-  await refreshStats(clientId, tz);
+  await refreshStats(clientId, tz, now);
   return toBoost((await q.get('SELECT b.*, p.title FROM boosts b LEFT JOIN posts p ON p.id = b.post_id WHERE b.id = ?', id))!);
 }
 
